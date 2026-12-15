@@ -1,0 +1,44 @@
+# Guia de tools
+
+O servidor expõe 189 tools em `TAIGA_TOOLSET=full` e 69 no conjunto `core`.
+A referência completa de nomes, descrições e schemas está em
+[`docs/tools.md`](https://github.com/brunossouza/taiga-mcp/blob/master/docs/tools.md)
+e deve ser considerada a fonte de verdade.
+
+## Convenções importantes
+
+### Atualizações
+
+Updates exigem o campo `version` atual. Primeiro consulte o recurso, use a versão
+retornada e repita a operação após um conflito `409`.
+
+### Paginação
+
+As tools aceitam `page`, `page_size` e `all`. Listagens paginadas usam:
+
+```json
+{"data": [], "pagination": {}}
+```
+
+Com `all=true`, a resposta pode ser um array JSON puro.
+
+### Filtros
+
+Use campos tipados quando disponíveis e `filters` para filtros adicionais do Taiga,
+por exemplo `{"status__is_closed": false, "assigned_to": 12}`.
+
+### Escritas e exclusões
+
+`TAIGA_READ_ONLY=true` bloqueia escritas. Exclusões exigem
+`TAIGA_ENABLE_DESTRUCTIVE=true`.
+
+### Anexos
+
+Envie anexos por `file_path`, respeitando `TAIGA_ALLOWED_UPLOAD_DIRS`, ou por
+`content_base64` com `filename`.
+
+## Domínios
+
+As tools cobrem projetos, user stories, tasks, issues, epics, milestones, wiki,
+memberships, roles, usuários, taxonomias, custom attributes, busca, timeline,
+histórico, webhooks, export/import e anexos.
