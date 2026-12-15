@@ -2,9 +2,9 @@
 
 ## Authentication failure
 
-Confirm `TAIGA_URL`, `TAIGA_USERNAME`, and `TAIGA_PASSWORD`. If using a token,
-confirm `TAIGA_API_TOKEN` and `TAIGA_TOKEN_TYPE`. The token takes precedence over
-username and password.
+Confirm `TAIGA_URL` and, without a token, `TAIGA_USERNAME` and `TAIGA_PASSWORD`.
+If using a token, confirm `TAIGA_API_TOKEN` and `TAIGA_TOKEN_TYPE` (default
+`bearer`). The token takes precedence over username and password.
 
 ## A write tool was blocked
 
@@ -19,8 +19,8 @@ the current `version` and include it in the update.
 ## Upload rejected
 
 For `file_path`, the path must be inside one of the directories in
-`TAIGA_ALLOWED_UPLOAD_DIRS`. Alternatively, send `content_base64` and
-`filename`. Also check `TAIGA_MAX_UPLOAD_BYTES`.
+`TAIGA_ALLOWED_UPLOAD_DIRS` (empty disables this mode). Alternatively, send
+`content_base64` and `filename` (required). Also check `TAIGA_MAX_UPLOAD_BYTES`.
 
 ## HTTP transport error
 

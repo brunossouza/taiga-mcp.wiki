@@ -35,5 +35,5 @@ antes de modificar uma tool.
 Use Conventional Commits em inglês, por exemplo:
 
 ```text
-docs(wiki): add deployment guide
+docs: publish wiki
 ```

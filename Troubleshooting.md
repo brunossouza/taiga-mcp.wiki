@@ -2,9 +2,9 @@
 
 ## Falha de autenticação
 
-Confirme `TAIGA_URL`, `TAIGA_USERNAME` e `TAIGA_PASSWORD`. Se usar token,
-confirme `TAIGA_API_TOKEN` e `TAIGA_TOKEN_TYPE`. O token tem prioridade sobre
-usuário e senha.
+Confirme `TAIGA_URL` e, sem token, `TAIGA_USERNAME` e `TAIGA_PASSWORD`. Se usar
+token, confirme `TAIGA_API_TOKEN` e `TAIGA_TOKEN_TYPE` (padrão `bearer`). O token
+tem prioridade sobre usuário e senha.
 
 ## A tool de escrita foi bloqueada
 
@@ -19,8 +19,8 @@ o `version` atual e envie esse valor no update.
 ## Upload rejeitado
 
 Para `file_path`, o caminho precisa estar dentro de um dos diretórios de
-`TAIGA_ALLOWED_UPLOAD_DIRS`. Alternativamente, envie `content_base64` e `filename`.
-Verifique também `TAIGA_MAX_UPLOAD_BYTES`.
+`TAIGA_ALLOWED_UPLOAD_DIRS` (vazio desabilita esse modo). Alternativamente, envie
+`content_base64` e `filename` (obrigatório). Verifique também `TAIGA_MAX_UPLOAD_BYTES`.
 
 ## Erro no transporte HTTP
 

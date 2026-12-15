@@ -2,16 +2,16 @@
 
 ## Credentials
 
-Required when no token is configured:
+`TAIGA_URL` is always required. Without a token, `TAIGA_USERNAME` and
+`TAIGA_PASSWORD` are also required:
 
-| Variable | Description |
-| --- | --- |
-| `TAIGA_URL` | Taiga instance URL |
-| `TAIGA_USERNAME` | Username |
-| `TAIGA_PASSWORD` | Password |
-
-With a pre-issued token, `TAIGA_API_TOKEN` takes precedence over username and
-password. `TAIGA_TOKEN_TYPE` accepts `bearer` or `application`.
+| Variable | Requirement | Description |
+| --- | --- | --- |
+| `TAIGA_URL` | Always | Taiga instance URL |
+| `TAIGA_USERNAME` | Without token | Username |
+| `TAIGA_PASSWORD` | Without token | Password |
+| `TAIGA_API_TOKEN` | Alternative to username/password | Pre-issued token; takes precedence over username and password |
+| `TAIGA_TOKEN_TYPE` | No (`bearer`) | Token scheme: `bearer` or `application` |
 
 ## HTTP client
 
@@ -20,7 +20,7 @@ password. `TAIGA_TOKEN_TYPE` accepts `bearer` or `application`.
 | `TAIGA_LANGUAGE` | — | `Accept-Language` value |
 | `TAIGA_TIMEOUT` | `60` | Request timeout, in seconds |
 | `TAIGA_PAGE_SIZE` | `50` | Items per page |
-| `TAIGA_MAX_RETRIES` | `2` | Retries for 429/5xx responses |
+| `TAIGA_MAX_RETRIES` | `2` | Retries for 429 and for 5xx on idempotent methods (`GET`/`PUT`/`DELETE`), using `Retry-After` or backoff |
 | `TAIGA_CONCURRENCY` | `8` | Concurrent requests |
 | `TAIGA_MAX_RESPONSE_BYTES` | `8388608` | Response size limit |
 | `TAIGA_MAX_PAGINATION_PAGES` | `20` | Page limit for `all=true` |
@@ -37,6 +37,11 @@ password. `TAIGA_TOKEN_TYPE` accepts `bearer` or `application`.
 
 ## Uploads
 
+| Variable | Default | Description |
+| --- | --- | --- |
+| `TAIGA_ALLOWED_UPLOAD_DIRS` | empty | Directories allowed for `file_path`, separated by `:`. Empty disables uploads via `file_path` |
+| `TAIGA_MAX_UPLOAD_BYTES` | `10485760` | Maximum file/attachment size (10 MiB) |
+
 Uploads through `file_path` can only access directories listed in
 `TAIGA_ALLOWED_UPLOAD_DIRS`. You can also use `content_base64` with `filename`.
 
@@ -51,6 +56,9 @@ TAIGA_MAX_UPLOAD_BYTES=10485760
 taiga-mcp --transport http --bind 0.0.0.0:8080
 ```
 
-The MCP endpoint is `http://localhost:8080/mcp`. Use
-`TAIGA_HTTP_ALLOWED_HOSTS` and `TAIGA_HTTP_MAX_BODY_BYTES` to configure host
-validation and the request body limit.
+The MCP endpoint is `http://localhost:8080/mcp`.
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `TAIGA_HTTP_ALLOWED_HOSTS` | loopback + bind host | Hosts accepted in the `Host` header, comma-separated |
+| `TAIGA_HTTP_MAX_BODY_BYTES` | `8388608` | Request body limit (8 MiB) |

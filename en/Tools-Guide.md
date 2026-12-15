@@ -14,7 +14,7 @@ returned version, and retry after a `409` conflict.
 
 ### Pagination
 
-Tools accept `page`, `page_size`, and `all`. Paginated lists use:
+Paginated list tools accept `page`, `page_size`, and `all`. Paginated lists use:
 
 ```json
 {"data": [], "pagination": {}}
@@ -36,6 +36,12 @@ example `{"status__is_closed": false, "assigned_to": 12}`.
 
 Send attachments through `file_path`, subject to `TAIGA_ALLOWED_UPLOAD_DIRS`, or
 through `content_base64` with `filename`.
+
+### Legacy names
+
+Legacy names with the `taiga_` prefix remain temporarily accepted in
+`tools/call`, but they are not advertised in `tools/list`. Migrate to the
+unprefixed names.
 
 ## Domains
 
