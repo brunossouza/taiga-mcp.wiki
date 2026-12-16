@@ -3,6 +3,14 @@
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e versionamento [SemVer](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Alterado
+
+- Skill `taiga` esclarece o tratamento de Custom Fields em user stories e tasks
+  (definições, valores atuais, `version` e preservação de valores existentes) e
+  o fluxo de criação de tasks após criar a user story.
+
 ## [3.1.0] - 2026-12-16
 
 ### Adicionado
