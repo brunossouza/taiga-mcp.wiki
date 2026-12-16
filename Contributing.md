@@ -6,6 +6,8 @@
 - `release/*` e `hotfix/*` seguem o fluxo definido em
   [`CONTRIBUTING.md`](https://github.com/brunossouza/taiga-mcp/blob/master/CONTRIBUTING.md).
 - Não faça commits diretos em `master` ou `develop`.
+- Ao lançar uma versão, atualize o `CHANGELOG.md` do projeto e a página
+  [Changelog](Changelog.md) desta wiki em português e inglês.
 
 ## Qualidade local
 

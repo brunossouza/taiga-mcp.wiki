@@ -27,6 +27,21 @@ Com `all=true`, a resposta pode ser um array JSON puro.
 Use campos tipados quando disponíveis e `filters` para filtros adicionais do Taiga,
 por exemplo `{"status__is_closed": false, "assigned_to": 12}`.
 
+### Taxonomias
+
+As tools `statuses_*` usam o campo `resource` para escolher a taxonomia:
+`user_story_status`, `task_status`, `issue_status`, `epic_status`
+(`/epic-statuses`), `issue_type`, `priority`, `severity` e `points` (que exige
+`value` na criação). O reordenamento em lote usa o campo específico de cada
+recurso, por exemplo `bulk_epic_statuses`.
+
+### Watchers na criação
+
+`watchers` informado em `epics_create`, `userstories_create`, `tasks_create`,
+`issues_create`, `milestones_create` e `wiki_create` é aplicado automaticamente
+por um `PATCH` após o `POST`, pois o Taiga ignora esse campo na criação. Se o
+`PATCH` falhar, o recurso já foi criado e a mensagem de erro informa o id.
+
 ### Escritas e exclusões
 
 `TAIGA_READ_ONLY=true` bloqueia escritas. Exclusões exigem

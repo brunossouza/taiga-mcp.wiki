@@ -10,6 +10,7 @@ Servidor [MCP](https://modelcontextprotocol.io) para o [Taiga](https://taiga.io)
 - [Configuração](Configuration.md)
 - [Implantação](Deployment.md)
 - [Guia de tools](Tools-Guide.md)
+- [Changelog](Changelog.md)
 - [Solução de problemas](Troubleshooting.md)
 - [Contribuição](Contributing.md)
 

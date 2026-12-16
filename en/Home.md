@@ -10,6 +10,7 @@ MCP server for [Taiga](https://taiga.io), written in Rust.
 - [Configuration](Configuration.md)
 - [Deployment](Deployment.md)
 - [Tools Guide](Tools-Guide.md)
+- [Changelog](Changelog.md)
 - [Troubleshooting](Troubleshooting.md)
 - [Contributing](Contributing.md)
 

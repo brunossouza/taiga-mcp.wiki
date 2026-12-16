@@ -27,6 +27,14 @@ Para `file_path`, o caminho precisa estar dentro de um dos diretórios de
 Confirme que o cliente está usando `/mcp`, que o processo está escutando no bind
 esperado e que o valor do header `Host` está em `TAIGA_HTTP_ALLOWED_HOSTS`.
 
+## Erro ao aplicar watchers após criar
+
+O Taiga ignora `watchers` no `POST`; o servidor aplica os ids com um `PATCH`
+logo após a criação. Se o erro indicar que o recurso foi criado mas o `PATCH`
+falhou, o recurso existe e a mensagem traz o id. Confirme que os ids são de
+membros do projeto e atualize o recurso com `*_update` (usando o `version`
+atual) enviando `watchers`.
+
 ## Logs
 
 Logs são enviados para stderr, não para stdout. Ajuste `TAIGA_LOG_LEVEL` para
