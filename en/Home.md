@@ -2,17 +2,17 @@
 
 MCP server for [Taiga](https://taiga.io), written in Rust.
 
-**Languages:** [Português (Brasil)](../Home.md) · English
+**Languages:** [Português (Brasil)](../Home) · English
 
 ## Guides
 
-- [Getting Started](Getting-Started.md)
-- [Configuration](Configuration.md)
-- [Deployment](Deployment.md)
-- [Tools Guide](Tools-Guide.md)
-- [Changelog](Changelog.md)
-- [Troubleshooting](Troubleshooting.md)
-- [Contributing](Contributing.md)
+- [Getting Started](Getting-Started)
+- [Configuration](Configuration)
+- [Deployment](Deployment)
+- [Tools Guide](Tools-Guide)
+- [Changelog](Changelog)
+- [Troubleshooting](Troubleshooting)
+- [Contributing](Contributing)
 
 ## References
 

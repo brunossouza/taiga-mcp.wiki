@@ -7,7 +7,7 @@
   [`CONTRIBUTING.md`](https://github.com/brunossouza/taiga-mcp/blob/master/CONTRIBUTING.md).
 - Do not commit directly to `master` or `develop`.
 - When releasing a version, update the project `CHANGELOG.md` and this wiki's
-  [Changelog](Changelog.md) page in Portuguese and English.
+  [Changelog](Changelog) page in Portuguese and English.
 
 ## Local quality checks
 

@@ -25,7 +25,7 @@ cargo install --git https://github.com/brunossouza/taiga-mcp
 ## Minimal configuration
 
 Set `TAIGA_URL` and, in addition to it, `TAIGA_USERNAME` + `TAIGA_PASSWORD` or
-`TAIGA_API_TOKEN`. See [Configuration](Configuration.md) for all options.
+`TAIGA_API_TOKEN`. See [Configuration](Configuration) for all options.
 
 ## Run
 

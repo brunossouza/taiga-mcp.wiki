@@ -2,17 +2,17 @@
 
 Servidor [MCP](https://modelcontextprotocol.io) para o [Taiga](https://taiga.io), escrito em Rust.
 
-**Idiomas:** Português (Brasil) · [English](en/Home.md)
+**Idiomas:** Português (Brasil) · [English](en/Home)
 
 ## Guias
 
-- [Primeiros passos](Getting-Started.md)
-- [Configuração](Configuration.md)
-- [Implantação](Deployment.md)
-- [Guia de tools](Tools-Guide.md)
-- [Changelog](Changelog.md)
-- [Solução de problemas](Troubleshooting.md)
-- [Contribuição](Contributing.md)
+- [Primeiros passos](Getting-Started)
+- [Configuração](Configuration)
+- [Implantação](Deployment)
+- [Guia de tools](Tools-Guide)
+- [Changelog](Changelog)
+- [Solução de problemas](Troubleshooting)
+- [Contribuição](Contributing)
 
 ## Referências
 
