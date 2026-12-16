@@ -22,6 +22,17 @@ por exemplo `github:brunossouza/taiga-mcp@<versão>`.
 cargo install --git https://github.com/brunossouza/taiga-mcp
 ```
 
+## Instalação da skill
+
+Instale a skill `taiga` (fluxos `criar`, `puxar` e `concluir`) no seu agente:
+
+```bash
+npx skills add brunossouza/taiga-mcp --skill taiga
+```
+
+A skill fica em `skills/taiga/SKILL.md` e pressupõe o servidor `taiga-mcp`
+configurado no cliente MCP.
+
 ## Configuração mínima
 
 Defina `TAIGA_URL` e, além dela, `TAIGA_USERNAME` + `TAIGA_PASSWORD` ou

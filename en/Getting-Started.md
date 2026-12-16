@@ -22,6 +22,17 @@ To pin a release, append the desired tag to the release identifier, such as
 cargo install --git https://github.com/brunossouza/taiga-mcp
 ```
 
+## Install the skill
+
+Install the `taiga` skill (`criar`, `puxar`, and `concluir` flows) in your agent:
+
+```bash
+npx skills add brunossouza/taiga-mcp --skill taiga
+```
+
+The skill lives at `skills/taiga/SKILL.md` and assumes the `taiga-mcp` server is
+configured in the MCP client.
+
 ## Minimal configuration
 
 Set `TAIGA_URL` and, in addition to it, `TAIGA_USERNAME` + `TAIGA_PASSWORD` or
