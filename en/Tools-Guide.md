@@ -35,6 +35,15 @@ The `statuses_*` tools use the `resource` field to choose the taxonomy:
 requires `value` on create). Bulk reordering uses the resource-specific field,
 for example `bulk_epic_statuses`.
 
+### Custom Fields
+
+User stories and tasks may have Custom Fields. Read definitions with
+`custom_attributes_list(entity="userstory"|"task", project=<project_id>)` and
+current values with `custom_attributes_values_get(entity=..., id=<id>)`. Update
+with `custom_attributes_values_update` using the current `version` returned by
+`values_get` and `attributes_values` keyed by attribute IDs as strings,
+preserving existing values that should not change.
+
 ### Watchers on create
 
 `watchers` passed to `epics_create`, `userstories_create`, `tasks_create`,

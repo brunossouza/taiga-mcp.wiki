@@ -3,6 +3,14 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and [SemVer](https://semver.org/) versioning.
 
+## [Unreleased]
+
+### Changed
+
+- The `taiga` skill clarifies Custom Fields handling for user stories and tasks
+  (definitions, current values, `version`, and preserving existing values) and
+  the task creation flow after creating the user story.
+
 ## [3.1.0] - 2026-12-16
 
 ### Added
