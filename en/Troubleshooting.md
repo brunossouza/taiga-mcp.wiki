@@ -19,14 +19,29 @@ the current `version` and include it in the update.
 ## Upload rejected
 
 For `file_path`, the path must be inside one of the directories in
-`TAIGA_ALLOWED_UPLOAD_DIRS` (empty disables this mode). Alternatively, send
+`TAIGA_ALLOWED_UPLOAD_DIRS` (empty disables this mode) and must point to a regular
+file; symlinks, directories, and FIFOs are rejected. Alternatively, send
 `content_base64` and `filename` (required). Also check `TAIGA_MAX_UPLOAD_BYTES`.
 
 ## HTTP transport error
 
 Confirm that the client uses `/mcp`, that the process is listening on the
 expected bind address, and that the `Host` header is allowed by
-`TAIGA_HTTP_ALLOWED_HOSTS`.
+`TAIGA_HTTP_ALLOWED_HOSTS`. Browser requests carrying an `Origin` header are
+rejected by design; use an MCP client that does not send `Origin`. Also check
+`TAIGA_HTTP_MAX_BODY_BYTES`.
+
+## Oversized response rejected
+
+The client aborts responses whose `Content-Length` or streamed body exceeds
+`TAIGA_MAX_RESPONSE_BYTES` (default 8 MiB), including compressed responses. Raise
+the limit only if Taiga needs to return larger payloads.
+
+## Plain HTTP warning
+
+If `TAIGA_URL` uses `http://` with credentials or a token, the server logs a
+warning to stderr. Use `https://` or restrict the network between the server and
+Taiga.
 
 ## Error applying watchers after creation
 

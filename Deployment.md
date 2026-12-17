@@ -9,6 +9,11 @@ taiga-mcp --transport http --bind 127.0.0.1:8080
 Ao publicar o serviço fora do host local, configure `TAIGA_HTTP_ALLOWED_HOSTS`
 com o hostname público e limite a porta à interface necessária.
 
+Use `https://` em `TAIGA_URL`; `http://` com credenciais ou token registra aviso.
+O transporte valida `Host` e rejeita requisições de navegador com header `Origin`,
+mas não possui autenticação própria: em produção use rede privada, proxy
+autenticado ou mTLS.
+
 ## Podman
 
 ```bash

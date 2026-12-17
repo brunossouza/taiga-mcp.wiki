@@ -10,6 +10,11 @@ When publishing the service outside the local host, set
 `TAIGA_HTTP_ALLOWED_HOSTS` to the public hostname and bind the port only to the
 required interface.
 
+Use `https://` in `TAIGA_URL`; `http://` with credentials or token logs a warning.
+The transport validates `Host` and rejects browser requests carrying an `Origin`
+header, but it has no built-in authentication: in production use a private
+network, authenticated proxy, or mTLS.
+
 ## Podman
 
 ```bash

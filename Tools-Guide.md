@@ -58,8 +58,9 @@ por um `PATCH` após o `POST`, pois o Taiga ignora esse campo na criação. Se o
 
 ### Anexos
 
-Envie anexos por `file_path`, respeitando `TAIGA_ALLOWED_UPLOAD_DIRS`, ou por
-`content_base64` com `filename`.
+Envie anexos por `file_path` (arquivo regular em `TAIGA_ALLOWED_UPLOAD_DIRS`),
+ou por `content_base64` com `filename`. Symlinks, diretórios e FIFOs são
+rejeitados.
 
 ### Nomes legados
 

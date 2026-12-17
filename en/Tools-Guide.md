@@ -59,8 +59,9 @@ message includes its id.
 
 ### Attachments
 
-Send attachments through `file_path`, subject to `TAIGA_ALLOWED_UPLOAD_DIRS`, or
-through `content_base64` with `filename`.
+Send attachments through `file_path` (regular file under
+`TAIGA_ALLOWED_UPLOAD_DIRS`), or through `content_base64` with `filename`.
+Symlinks, directories, and FIFOs are rejected.
 
 ### Legacy names
 

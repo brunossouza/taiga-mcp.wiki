@@ -3,9 +3,31 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and [SemVer](https://semver.org/) versioning.
 
-## [Unreleased]
+## [3.1.1] - 2026-12-17
+
+### Fixed
+
+- `TAIGA_MAX_RESPONSE_BYTES` is now enforced on `Content-Length` and while
+  streaming the body, aborting oversized or compressed responses before
+  buffering the entire payload.
+- Uploads via `file_path` open the file once, validate regular-file type and size
+  on the opened descriptor, and read in bounded fashion (symlinks are rejected
+  and FIFOs do not block on Unix).
+- HTTP requests carrying a browser `Origin` header are rejected by the Streamable
+  HTTP transport origin validation.
+- Non-UTF-8 environment variables are ignored instead of causing a panic at
+  startup.
 
 ### Changed
+
+- `TAIGA_URL` using `http://` with credentials or token now logs a warning to
+  stderr that secrets are sent without TLS.
+- `TAIGA_ALLOWED_UPLOAD_DIRS` requires a strict descendant of the allowed
+  directory.
+- README, `SECURITY.md`, and the wiki document response, upload, HTTP transport,
+  and HTTPS hardening.
+
+### Documentation
 
 - The `taiga` skill clarifies Custom Fields handling for user stories and tasks
   (definitions, current values, `version`, and preserving existing values) and

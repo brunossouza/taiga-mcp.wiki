@@ -19,13 +19,27 @@ o `version` atual e envie esse valor no update.
 ## Upload rejeitado
 
 Para `file_path`, o caminho precisa estar dentro de um dos diretórios de
-`TAIGA_ALLOWED_UPLOAD_DIRS` (vazio desabilita esse modo). Alternativamente, envie
+`TAIGA_ALLOWED_UPLOAD_DIRS` (vazio desabilita esse modo) e apontar para um arquivo
+regular; symlinks, diretórios e FIFOs são rejeitados. Alternativamente, envie
 `content_base64` e `filename` (obrigatório). Verifique também `TAIGA_MAX_UPLOAD_BYTES`.
 
 ## Erro no transporte HTTP
 
 Confirme que o cliente está usando `/mcp`, que o processo está escutando no bind
 esperado e que o valor do header `Host` está em `TAIGA_HTTP_ALLOWED_HOSTS`.
+Requisições de navegador com header `Origin` são rejeitadas de propósito; use um
+cliente MCP sem `Origin`. Verifique também `TAIGA_HTTP_MAX_BODY_BYTES`.
+
+## Resposta grande rejeitada
+
+O cliente aborta respostas cujo `Content-Length` ou corpo em streaming exceda
+`TAIGA_MAX_RESPONSE_BYTES` (padrão 8 MiB), inclusive comprimidas. Aumente o limite
+apenas se o Taiga precisar retornar payloads maiores.
+
+## Aviso de HTTP sem TLS
+
+Se `TAIGA_URL` usa `http://` com credenciais ou token, o servidor registra um aviso
+em stderr. Use `https://` ou restrinja a rede entre o servidor e o Taiga.
 
 ## Erro ao aplicar watchers após criar
 
