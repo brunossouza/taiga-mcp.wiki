@@ -35,8 +35,12 @@ o servidor registra aviso em stderr de que os segredos trafegam sem TLS.
 | `TAIGA_TOOLSET` | `full` | Use `core` para o conjunto de 69 tools principais |
 | `TAIGA_READ_ONLY` | `false` | Bloqueia operações de escrita |
 | `TAIGA_ENABLE_DESTRUCTIVE` | `false` | Habilita exclusões |
-| `TAIGA_DISABLED_TOOLS` | — | Lista de tools separada por vírgula |
+| `TAIGA_DISABLED_TOOLS` | — | Nomes canônicos de tools separados por vírgula, sem `taiga_` |
 | `TAIGA_LOG_LEVEL` | `info` | Filtro de logs enviados para stderr |
+
+Por exemplo, `TAIGA_DISABLED_TOOLS=projects_delete,issues_delete` desabilita
+essas duas tools. Nomes legados como `taiga_projects_delete` são rejeitados na
+inicialização, evitando que uma tool permaneça habilitada por engano.
 
 ## Uploads
 

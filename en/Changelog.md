@@ -3,6 +3,22 @@
 Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and [SemVer](https://semver.org/) versioning.
 
+## [Unreleased]
+
+### Removed
+
+- **Breaking:** tool aliases prefixed with `taiga_` are no longer accepted in
+  `tools/call`. `TAIGA_DISABLED_TOOLS` also rejects names with this prefix at
+  startup; use canonical names such as `projects_delete`.
+
+## [3.1.2] - 2026-12-17
+
+### Fixed
+
+- `projects_delete_tag` now requires `TAIGA_ENABLE_DESTRUCTIVE=true`, using the
+  same destructive guard as other deletions; the tool description, catalog
+  snapshot, and `docs/tools.md` were updated.
+
 ## [3.1.1] - 2026-12-17
 
 ### Fixed

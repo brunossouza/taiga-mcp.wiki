@@ -35,8 +35,12 @@ the server logs a warning to stderr that secrets are sent without TLS.
 | `TAIGA_TOOLSET` | `full` | Use `core` for the 69 main tools |
 | `TAIGA_READ_ONLY` | `false` | Blocks write operations |
 | `TAIGA_ENABLE_DESTRUCTIVE` | `false` | Enables deletions |
-| `TAIGA_DISABLED_TOOLS` | — | Comma-separated tool list |
+| `TAIGA_DISABLED_TOOLS` | — | Comma-separated canonical tool names without `taiga_` |
 | `TAIGA_LOG_LEVEL` | `info` | Log filter sent to stderr |
+
+For example, `TAIGA_DISABLED_TOOLS=projects_delete,issues_delete` disables
+those two tools. Legacy names such as `taiga_projects_delete` are rejected at
+startup, preventing a tool from being left enabled accidentally.
 
 ## Uploads
 

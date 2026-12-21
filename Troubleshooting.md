@@ -11,6 +11,13 @@ tem prioridade sobre usuário e senha.
 Verifique se `TAIGA_READ_ONLY=true`. Para exclusões, habilite explicitamente
 `TAIGA_ENABLE_DESTRUCTIVE=true`.
 
+## Nome de tool não reconhecido ou erro na inicialização
+
+Use nomes sem o prefixo `taiga_` nas chamadas MCP, por exemplo `projects_list`.
+Se `TAIGA_DISABLED_TOOLS` contiver nomes legados, como `taiga_projects_delete`,
+o servidor não inicia: substitua-os pelos nomes canônicos, como
+`projects_delete`.
+
 ## Conflito ao atualizar
 
 Atualizações usam controle de concorrência otimista. Releia o recurso para obter

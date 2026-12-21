@@ -11,6 +11,13 @@ If using a token, confirm `TAIGA_API_TOKEN` and `TAIGA_TOKEN_TYPE` (default
 Check whether `TAIGA_READ_ONLY=true`. Deletions additionally require
 `TAIGA_ENABLE_DESTRUCTIVE=true`.
 
+## Tool name not recognized or startup error
+
+Use names without the `taiga_` prefix in MCP calls, for example `projects_list`.
+If `TAIGA_DISABLED_TOOLS` contains legacy names such as `taiga_projects_delete`,
+the server will not start: replace them with canonical names such as
+`projects_delete`.
+
 ## Update conflict
 
 Updates use optimistic concurrency control. Fetch the resource again to obtain

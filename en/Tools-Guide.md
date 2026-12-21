@@ -65,9 +65,10 @@ Symlinks, directories, and FIFOs are rejected.
 
 ### Legacy names
 
-Legacy names with the `taiga_` prefix remain temporarily accepted in
-`tools/call`, but they are not advertised in `tools/list`. Migrate to the
-unprefixed names.
+Tools are advertised and called by their canonical names without `taiga_`.
+Legacy names such as `taiga_projects_list` are not accepted in `tools/call`;
+use `projects_list`. Also use unprefixed names in `TAIGA_DISABLED_TOOLS`:
+configurations containing legacy names are rejected at startup.
 
 ## Domains
 

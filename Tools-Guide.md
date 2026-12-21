@@ -64,9 +64,10 @@ rejeitados.
 
 ### Nomes legados
 
-Os nomes antigos com prefixo `taiga_` continuam aceitos temporariamente em
-`tools/call`, mas não são anunciados em `tools/list`. Migre para os nomes sem
-prefixo.
+As tools são anunciadas e chamadas pelos nomes canônicos sem `taiga_`. Nomes
+antigos como `taiga_projects_list` não são aceitos em `tools/call`; use
+`projects_list`. Em `TAIGA_DISABLED_TOOLS`, use igualmente nomes sem prefixo:
+uma configuração com nomes legados é rejeitada na inicialização.
 
 ## Domínios
 
